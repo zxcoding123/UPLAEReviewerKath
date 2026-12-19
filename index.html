@@ -1,0 +1,389 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>UP LAE reviewer</title>
+<meta name="claude:search" content="A self-paced reviewer for the UP Law Aptitude Examination (LAE). Jump between topics such as grammar, vocabulary, reading comprehension, logic, quantitative and abstract reasoning and general knowledge, read a short summary of each, answer practice questions and see the answer, explanation and a source link. Works like a quiz bank with progress tracking, a random drill and a review list of missed items, in maroon, gold and green.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Source+Serif+4:opsz,wght@8..60,600;8..60,700&family=Public+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#fff,#141012);--ink:light-dark(#1b1416,#f1ebec);--mute:light-dark(#5f5558,#b9adb0);--line:light-dark(#e7dfe1,#34292c);--card:light-dark(#fbf8f8,#1d1719);--mar:#7b1113;--mar2:light-dark(#7b1113,#e0868a);--gold:#f3aa2c;--grn:light-dark(#0b6b3a,#5fd39a);--grnbg:light-dark(#e6f4ec,#173226);--red:light-dark(#b3261e,#ff8a80);--redbg:light-dark(#fbe9e7,#3a1d1b)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 "Public Sans",system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:"Source Serif 4",Georgia,serif;line-height:1.1;margin:0}
+a{color:var(--mar2)}button{font:inherit;cursor:pointer}
+button:focus-visible,a:focus-visible,input:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
+.scroll{overflow-x:auto}html{scroll-padding-top:72px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<style>
+header{background:var(--mar);color:#fff}
+.hd{max-width:1240px;margin:auto;padding:28px 20px 22px;display:grid;grid-template-columns:minmax(0,1fr) auto;gap:16px 32px;align-items:end}
+header h1{font-size:clamp(32px,5vw,48px)}
+header p{margin:8px 0 0;color:#f6dcdc;max-width:62ch}
+header p.cred{font-size:14px;color:var(--gold);font-weight:600;margin-top:10px}
+footer{border-top:1px solid var(--line);margin-top:24px;padding:20px;text-align:center;font-size:14px;color:var(--mute)}
+.stats{display:flex;gap:22px;flex-wrap:wrap}
+.stat b{display:block;font:700 30px/1 "Source Serif 4",serif;color:var(--gold)}
+.stat span{font-size:13px;color:#f6dcdc}
+@media(max-width:700px){.hd{grid-template-columns:minmax(0,1fr)}}
+</style>
+<header><div class="hd">
+<div><h1>UP LAE reviewer</h1><p>Every section of the UP Law Aptitude Exam: a short summary, the rules to remember, practice questions with answers, and a source for each. Pick a topic, answer, check, move on.</p><p class="cred">Made by Ahmad Aquino · Made for Catherine Carpio</p></div>
+<div class="stats" id="stats"></div>
+</div></header>
+
+<style>
+.wrap{max-width:1240px;margin:auto;padding:20px;display:grid;grid-template-columns:250px minmax(0,1fr);gap:28px;align-items:start}
+nav{position:sticky;top:12px;display:grid;gap:4px}
+nav input{width:100%;font-size:16px;padding:10px 12px;border:1px solid var(--line);border-radius:8px;background:var(--bg);color:var(--ink);margin-bottom:8px}
+nav a{display:block;text-decoration:none;color:var(--ink);padding:9px 12px;border-radius:8px;min-height:44px}
+nav a:hover{background:var(--card)}
+nav a[aria-current]{background:var(--mar);color:#fff}
+nav a small{display:block;font-size:13px;color:var(--mute)}
+nav a[aria-current] small{color:#f6dcdc}
+.bar{height:4px;background:var(--line);border-radius:2px;margin-top:5px;overflow:hidden}
+.bar i{display:block;height:100%;background:var(--grn)}
+nav hr{border:0;border-top:1px solid var(--line);margin:6px 0;width:100%}
+@media(max-width:900px){.wrap{grid-template-columns:minmax(0,1fr);gap:16px}nav{position:static;display:flex;overflow-x:auto;gap:6px;padding-bottom:6px}nav input{flex:0 0 200px;margin:0}nav a{flex:none;white-space:nowrap}nav hr{display:none}.bar{display:none}}
+</style>
+<div class="wrap">
+<nav id="nav" aria-label="Topics"></nav>
+
+<style>
+main h2{font-size:clamp(28px,4vw,40px);margin-bottom:10px}
+main h3{font-size:22px;margin:28px 0 10px}
+.lead{font-size:17px;max-width:70ch}
+.rules{display:grid;gap:8px;padding:0;margin:0;list-style:none}
+.rules li{padding:10px 14px;background:var(--card);border-left:4px solid var(--gold);border-radius:4px}
+.src{font-size:14px;color:var(--mute)}
+.tools{display:flex;gap:8px;flex-wrap:wrap;margin:10px 0}
+.btn{border:1px solid var(--mar2);background:transparent;color:var(--mar2);padding:10px 16px;border-radius:8px;min-height:44px;font-weight:600}
+.btn.p{background:var(--mar);color:#fff;border-color:var(--mar)}
+.q{border:1px solid var(--line);border-radius:10px;padding:18px;margin:14px 0;background:var(--bg)}
+.q .n{font-size:13px;color:var(--mute);margin:0 0 6px;display:flex;justify-content:space-between;gap:8px}
+.q .stem{font-weight:600;margin:0 0 12px;white-space:pre-line}
+.pass{background:var(--card);padding:12px 14px;border-radius:8px;margin:0 0 12px;font-size:15px}
+.pass summary{cursor:pointer;font-weight:600;min-height:32px}
+.opts{display:grid;gap:8px}
+.opt{text-align:start;border:1px solid var(--line);background:var(--card);color:var(--ink);border-radius:8px;padding:10px 14px;min-height:44px;display:flex;gap:10px}
+.opt b{color:var(--mar2)}
+.opt:hover:not(:disabled){border-color:var(--mar2)}
+.opt:disabled{cursor:default}
+.opt.ok{background:var(--grnbg);border-color:var(--grn)}
+.opt.no{background:var(--redbg);border-color:var(--red)}
+.fb{margin-top:12px;padding:12px 14px;border-radius:8px;background:var(--card)}
+.fb strong.ok{color:var(--grn)}.fb strong.no{color:var(--red)}
+.fb p{margin:4px 0}
+.lnk{background:none;border:0;color:var(--mar2);text-decoration:underline;padding:6px 0;min-height:32px}
+.flag{background:none;border:0;color:var(--mute);font-size:13px;padding:0 4px}
+.flag.on{color:var(--gold);font-weight:700}
+.plan{display:grid;gap:8px}
+.day{display:grid;grid-template-columns:110px minmax(0,1fr);gap:12px;padding:12px 14px;background:var(--card);border-radius:8px}
+.day b{color:var(--mar2)}
+.facts{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:10px}
+.fact{padding:14px;border-radius:8px;background:var(--mar);color:#fff}
+.fact b{display:block;font:700 22px/1.15 "Source Serif 4",serif;color:var(--gold)}
+.fact span{font-size:14px;color:#f6dcdc}
+.note{font-size:13px;color:var(--mute)}
+@media(max-width:520px){.day{grid-template-columns:minmax(0,1fr);gap:2px}}
+</style>
+<main id="main"></main>
+</div>
+<footer>Made by Ahmad Aquino · Made for Catherine Carpio</footer>
+
+<script>
+{
+const T=[
+{id:'grammar',name:'Grammar & usage',sub:'Communication skills',
+abs:'The LAE tests whether you can spot and fix errors in standard written English. Most items come down to a few rules: make the verb agree with its true subject, put pronouns in the right case, keep lists parallel, attach modifiers to the word they describe, and join clauses with the right punctuation. Read the sentence, find the subject and verb first, then check everything else against them.',
+rules:['Ignore phrases between subject and verb ("The list of requirements is…"). "Along with", "as well as" and "together with" never make a subject plural.','With either/or and neither/nor, the verb agrees with the nearer subject.','Each, every, everyone, either, neither and anybody take singular verbs.','After a preposition use object pronouns: between you and me, for him and her. Who = he/she; whom = him/her.','Items in a list or comparison share one grammatical form (read, submit, pay; not read, submit, paying).','An opening phrase describes the subject right after the comma. If it does not, the modifier dangles.','Two independent clauses need a period, a semicolon, or a comma plus and/but/or. A comma alone is a comma splice.','Use "were" for unreal conditions: If I were the dean…','Affect is usually the verb; effect is usually the noun.'],
+src:[['Purdue OWL: grammar','https://owl.purdue.edu/owl/general_writing/grammar/index.html']],
+qs:[
+{q:'Neither the senators nor the President ___ present at the signing.',o:['was','were','have been','are'],a:0,e:'With neither/nor, the verb agrees with the nearer subject, "the President", which is singular.'},
+{q:'The list of documentary requirements ___ posted on the college website.',o:['are','were','is','have been'],a:2,e:'The subject is "list" (singular). "Of documentary requirements" is a prepositional phrase and does not change the number.'},
+{q:'Which part contains an error?\n"Between you and I, (A) the committee\'s decision (B) was clearly (C) unfair to the applicants. (D)"',o:['A: Between you and I','B: the committee\'s decision','C: was clearly','D: unfair to the applicants'],a:0,e:'"Between" is a preposition, so it takes the object pronoun: between you and me.'},
+{q:'Choose the correct sentence.',o:['Applicants must read the bulletin, submit the forms, and paying the fee.','Applicants must read the bulletin, submit the forms, and pay the fee.','Applicants must read the bulletin, submitting the forms, and pay the fee.','Applicants must reading the bulletin, submit the forms, and pay the fee.'],a:1,e:'Parallel structure: all three items follow "must" in the same base form (read, submit, pay).'},
+{q:'Which revision fixes the dangling modifier in: "Walking into the courtroom, the judge\'s gavel startled me."',o:['Walking into the courtroom, the gavel of the judge startled me.','The judge\'s gavel startled me, walking into the courtroom.','As I walked into the courtroom, the judge\'s gavel startled me.','Walking into the courtroom, I was startling the judge\'s gavel.'],a:2,e:'The gavel was not walking. Turning the phrase into a clause with its own subject ("As I walked") makes clear who was walking.'},
+{q:'Each of the applicants ___ required to submit an official transcript.',o:['are','is','were','have been'],a:1,e:'"Each" is the subject and is always singular; "of the applicants" does not change that.'},
+{q:'The professor ___ we interviewed teaches constitutional law.',o:['who','whom','whose','which'],a:1,e:'Test with he/him: "we interviewed him." Him = whom.'},
+{q:'If I ___ the dean, I would waive the testing fee for everyone.',o:['was','am','were','had been being'],a:2,e:'Unreal (contrary-to-fact) present conditions take the subjunctive "were".'},
+{q:'Which is the best way to punctuate: "The exam starts at nine examinees must log in by eight-thirty."',o:['The exam starts at nine, examinees must log in by eight-thirty.','The exam starts at nine; examinees must log in by eight-thirty.','The exam starts at nine examinees, must log in by eight-thirty.','The exam starts, at nine examinees must log in by eight-thirty.'],a:1,e:'Two independent clauses: join them with a semicolon. A comma alone would be a comma splice.'},
+{q:'The new admission rules will ___ every applicant this year.',o:['effect','affect','effects','affection'],a:1,e:'"Affect" is the verb meaning to influence. "Effect" as a verb means to bring about, which does not fit here.'}
+]},
+{id:'vocab',name:'Vocabulary',sub:'Synonyms, antonyms, analogies',
+abs:'Vocabulary items ask for synonyms, antonyms, the meaning of a word in context, and word analogies. You cannot memorise a dictionary, so learn high-yield academic words, Latin and Greek roots, and how to use context. For analogies, state the relationship between the first pair as a sentence ("a gavel is a tool of a judge"), then find the pair that fits the same sentence.',
+rules:['Roots: bene = good, mal = bad, chron = time, loqu/locu = speak, ver = true, culp = blame, voc = call, omni = all.','Prefixes ex-/e- = out of; in-/im- = not or into; ante- = before; anti- = against.','In context questions, replace the word with each option and reread the whole sentence.','For analogies, name the relationship first: tool–user, part–whole, synonym, antonym, degree, cause–effect.','Learn 10 words a day from your missed items and say each in a sentence about your own work.'],
+src:[['Merriam-Webster dictionary','https://www.merriam-webster.com/']],
+qs:[
+{q:'UBIQUITOUS most nearly means:',o:['rare','present everywhere','hidden','ancient'],a:1,e:'Ubiquitous describes something that seems to be everywhere at once.',s:['Merriam-Webster: ubiquitous','https://www.merriam-webster.com/dictionary/ubiquitous']},
+{q:'The opposite of LACONIC is:',o:['brief','verbose','silent','calm'],a:1,e:'Laconic means using very few words; verbose means using too many.',s:['Merriam-Webster: laconic','https://www.merriam-webster.com/dictionary/laconic']},
+{q:'OBFUSCATE most nearly means:',o:['clarify','make unclear','repeat','support'],a:1,e:'To obfuscate is to make something confusing or hard to understand.',s:['Merriam-Webster: obfuscate','https://www.merriam-webster.com/dictionary/obfuscate']},
+{q:'"The witness\'s testimony was so equivocal that the judge asked her to clarify." EQUIVOCAL means:',o:['ambiguous','emotional','truthful','lengthy'],a:0,e:'Equivocal means open to more than one interpretation, which is why the judge needed clarification.',s:['Merriam-Webster: equivocal','https://www.merriam-webster.com/dictionary/equivocal']},
+{q:'The opposite of EPHEMERAL is:',o:['fleeting','permanent','delicate','sudden'],a:1,e:'Ephemeral means lasting a very short time.',s:['Merriam-Webster: ephemeral','https://www.merriam-webster.com/dictionary/ephemeral']},
+{q:'To EXCULPATE someone is to:',o:['accuse them','clear them of blame','imprison them','question them'],a:1,e:'Ex (out of) + culpa (blame): to free from blame. Its opposite is to incriminate.',s:['Merriam-Webster: exculpate','https://www.merriam-webster.com/dictionary/exculpate']},
+{q:'COGENT most nearly means:',o:['convincing','confusing','lengthy','biased'],a:0,e:'A cogent argument is clear and persuasive.',s:['Merriam-Webster: cogent','https://www.merriam-webster.com/dictionary/cogent']},
+{q:'MAGNANIMOUS most nearly means:',o:['proud','generous and forgiving','enormous','stubborn'],a:1,e:'Magn (great) + animus (spirit): generous, especially toward a rival or someone who wronged you.',s:['Merriam-Webster: magnanimous','https://www.merriam-webster.com/dictionary/magnanimous']},
+{q:'GAVEL : JUDGE ::',o:['scalpel : surgeon','book : library','court : law','patient : doctor'],a:0,e:'A gavel is a tool used by a judge; a scalpel is a tool used by a surgeon.'},
+{q:'VERBOSE : CONCISE ::',o:['happy : glad','opaque : transparent','loud : noisy','fast : quick'],a:1,e:'The pair are antonyms. Only opaque and transparent are opposites; the others are synonyms.'},
+{q:'PRAGMATIC most nearly means:',o:['idealistic','practical','pessimistic','dramatic'],a:1,e:'Pragmatic means dealing with things in a practical, realistic way.',s:['Merriam-Webster: pragmatic','https://www.merriam-webster.com/dictionary/pragmatic']}
+]},
+{id:'reading',name:'Reading comprehension',sub:'Main idea, inference, tone',
+abs:'Reading items give a short passage and ask for its main idea, what it implies, the meaning of a phrase, the author\'s attitude, or what would strengthen or weaken a claim in it. Read for structure, not detail: what is the claim, what supports it, and what objection is raised. Answer only from the passage, not from what you already believe.',
+rules:['Main idea answers cover the whole passage; answers that fit only one sentence are too narrow.','Inference answers must be supported by the text; reject anything that needs outside facts.','Watch for extreme words in options (always, never, only) — they are usually wrong.','Tone: decide first whether the author is neutral, supportive or critical, then pick the matching word.','For long passages, read the questions first, then the passage.'],
+src:[['UP Law LAE FAQs (coverage)','https://law.upd.edu.ph/jd-program/law-aptitude-examination-lae/']],
+qs:[
+{p:'A',q:'Which best states the main idea of the passage?',o:['Judges should not be allowed to review laws.','Limits on majority power protect the freedoms that democracy itself depends on.','Majorities are always hostile to dissent.','Bills of rights are easy to amend.'],a:1,e:'The passage presents the critics\' objection and closes with the defenders\' reply that fixed principles protect the speech and assembly future majorities need.'},
+{p:'A',q:'The phrase "deliberately placed beyond the reach of ordinary legislation" suggests that a bill of rights:',o:['cannot be repealed by an ordinary statute','is never enforced by courts','was written by the legislature','applies only to judges'],a:0,e:'Being beyond ordinary legislation means a simple law passed by the legislature cannot take those rights away.'},
+{p:'A',q:'The author treats the critics\' view by:',o:['ignoring it','mocking it','stating it and then giving a response to it','fully agreeing with it'],a:2,e:'The critics\' objection is stated fairly, then followed by the defenders\' reply, which has the last word.'},
+{p:'A',q:'Defenders, as described in the passage, would most likely say a popular law banning peaceful protests:',o:['must stand because a majority passed it','may be struck down because it undermines freedoms later majorities need','should be decided by referendum','is outside the concern of a constitution'],a:1,e:'Their argument is that majority rule must stay answerable to principles such as freedom of assembly.'},
+{p:'B',q:'The passage is mainly about:',o:['how landlords set rents','how rent control helps current tenants but can impose later costs, mostly on newcomers','why offices are more profitable than apartments','the history of rent control'],a:1,e:'It contrasts the immediate benefit to current tenants with the long-run effects on supply and on people not yet renting.'},
+{p:'B',q:'"People who are not yet in the market" refers to:',o:['landlords','developers','future renters looking for housing','current tenants'],a:2,e:'The previous sentence says newcomers find it harder to find a place to live.'},
+{p:'B',q:'Which finding would most weaken the economists\' claim?',o:['Rent-controlled buildings in one city were poorly maintained.','After rent control began, new apartment construction in a city rose and quality held steady.','Current tenants paid less after rent control.','Developers built more offices after rent control.'],a:1,e:'The claim rests on supply shrinking and buildings deteriorating. Rising construction with steady quality cuts against both.'}
+]},
+{id:'logic',name:'Critical thinking',sub:'Arguments and fallacies',
+abs:'Critical-thinking items give a short argument and ask you to find its conclusion, its hidden assumption, what would strengthen or weaken it, or the flaw in its reasoning. Break every argument into premises (reasons) and conclusion (the claim). The assumption is the unstated link that must be true for the reasons to support the claim.',
+rules:['Ad hominem: attacks the person instead of the argument.','Straw man: distorts an opponent\'s view into something easier to attack.','False dilemma: presents only two options when more exist.','Post hoc: assumes that because B followed A, A caused B.','Hasty generalization: broad conclusion from too few cases.','Circular reasoning: the conclusion is used as a premise.','Appeal to popularity or to authority: true because many people, or a famous person, say so.','To weaken a causal claim, find another cause; to strengthen it, rule other causes out.'],
+src:[['Internet Encyclopedia of Philosophy: fallacies','https://iep.utm.edu/fallacy/'],['Purdue OWL: logical fallacies','https://owl.purdue.edu/owl/general_writing/academic_writing/logic_in_argumentative_writing/fallacies.html']],
+qs:[
+{q:'"Councilor Reyes\'s tax proposal should be rejected; after all, he was once sued for unpaid bills." This is:',o:['straw man','ad hominem','false dilemma','post hoc'],a:1,e:'It attacks the councilor\'s character instead of the merits of the proposal.'},
+{q:'"Either we ban all motorcycles, or road deaths will keep rising." This is:',o:['false dilemma','circular reasoning','appeal to authority','hasty generalization'],a:0,e:'It offers only two options, ignoring others such as helmet enforcement or road design.'},
+{q:'"Since the new mayor took office, crime has dropped. Her policies clearly caused it." The flaw is:',o:['ad hominem','post hoc reasoning','straw man','appeal to popularity'],a:1,e:'It assumes that because the drop came after she took office, she caused it, without ruling out other causes.'},
+{q:'"My opponent wants to reduce military spending. Clearly she wants to leave the country defenseless." This is:',o:['straw man','slippery slope only','appeal to authority','circular reasoning'],a:0,e:'A spending cut is exaggerated into wanting no defense at all, which is easier to attack.'},
+{q:'"The law is just because it is fair, and it is fair because it is just." This is:',o:['hasty generalization','circular reasoning','false dilemma','post hoc'],a:1,e:'The conclusion and the premise say the same thing in different words.'},
+{q:'"Ana passed the LAE, so she must have enrolled in a review center." The argument assumes that:',o:['review centers are expensive','no one passes the LAE without a review center','Ana studied hard','the LAE is difficult'],a:1,e:'The conclusion only follows if attending a review center is necessary to pass.'},
+{q:'"Students who use flashcards score higher on vocabulary tests, so flashcards improve vocabulary." Which most WEAKENS this?',o:['Flashcards are cheap.','Students who use flashcards also read far more books than those who do not.','Some students prefer apps.','Vocabulary tests are timed.'],a:1,e:'Heavy reading is an alternative cause of the higher scores.'},
+{q:'Same argument. Which most STRENGTHENS it?',o:['Flashcards come in many colors.','Students randomly assigned to use flashcards improved more than a matched group that did not.','Teachers like flashcards.','Many students use flashcards.'],a:1,e:'Random assignment rules out other differences between the groups, supporting the causal claim.'},
+{q:'All UP Law students passed the LAE. Some UP Law students are working professionals. Which must be true?',o:['All working professionals passed the LAE.','Some working professionals passed the LAE.','No working professional failed the LAE.','Most UP Law students are working professionals.'],a:1,e:'The working professionals who are UP Law students all passed, so at least some working professionals passed.'}
+]},
+{id:'reasoning',name:'Verbal reasoning',sub:'Syllogisms, conditionals, ordering',
+abs:'Verbal-reasoning items test pure deduction: whether a conclusion must follow from given statements. Master three tools: conditional statements (if–then), categorical syllogisms (all/some/no), and ordering puzzles. Judge validity by structure only; a conclusion can be true in real life and still not follow.',
+rules:['"If P then Q" also means "If not Q then not P" (contrapositive). Valid.','Affirming the consequent (Q, so P) and denying the antecedent (not P, so not Q) are invalid.','"A is necessary for B" = "If B then A". "A is sufficient for B" = "If A then B".','The negation of "All X are Y" is "Some X are not Y".','A syllogism is invalid if the middle term is never used for all of its class (undistributed middle).','For ordering puzzles, draw slots and place the fixed items first.'],
+src:[['Wikipedia: modus tollens','https://en.wikipedia.org/wiki/Modus_tollens'],['Wikipedia: syllogism','https://en.wikipedia.org/wiki/Syllogism']],
+qs:[
+{q:'If it rains, the hearing is postponed. The hearing was not postponed. Therefore:',o:['It rained.','It did not rain.','The hearing was cancelled.','Nothing can be concluded.'],a:1,e:'Modus tollens: not Q, therefore not P.'},
+{q:'"If it rains, the hearing is postponed. The hearing was postponed. Therefore it rained." This argument is:',o:['valid','invalid, because the hearing could be postponed for another reason','valid only if it rained','circular'],a:1,e:'This affirms the consequent. Postponement could have another cause.'},
+{q:'All lawyers are graduates. Some graduates are teachers. Therefore some lawyers are teachers. This is:',o:['valid','invalid'],a:1,e:'The teachers who are graduates might not be among the lawyers. The middle term "graduates" is undistributed.'},
+{q:'No judges are candidates. All senators are candidates. Therefore:',o:['Some senators are judges.','No senators are judges.','All judges are senators.','Some judges are candidates.'],a:1,e:'Every senator is a candidate and no candidate is a judge, so no senator is a judge.'},
+{q:'The contrapositive of "If a person is a minor, he cannot vote" is:',o:['If a person cannot vote, he is a minor.','If a person can vote, he is not a minor.','If a person is not a minor, he can vote.','Minors can vote.'],a:1,e:'Contrapositive: swap and negate both parts. If not (cannot vote) → not (minor).'},
+{q:'"Passing the LAE is necessary for admission to UP Law." Which follows?',o:['Anyone who passes is admitted.','Anyone admitted passed the LAE.','Anyone who fails may still be admitted.','Passing guarantees a scholarship.'],a:1,e:'Necessary for admission means: if admitted, then passed.'},
+{q:'Five applicants finish an exam. D finishes first and E finishes last. A finishes before B, and C finishes after B. Who finishes third?',o:['A','B','C','D'],a:1,e:'Positions 2–4 hold A, B, C in that order, so B is third.'},
+{q:'Ramon is older than Lisa. Lisa is older than Tom. If both are true, "Tom is older than Ramon" is:',o:['true','false','uncertain'],a:1,e:'Ramon > Lisa > Tom, so Tom is younger than Ramon.'},
+{q:'The negation of "All examinees passed" is:',o:['No examinee passed.','At least one examinee did not pass.','Some examinees passed.','All examinees failed.'],a:1,e:'To deny "all", you need only one exception.'}
+]},
+{id:'quant',name:'Quantitative reasoning',sub:'Arithmetic, word problems, data',
+abs:'The math is arithmetic and basic algebra, not calculus: percentages, ratios, averages, interest, rates, work, sequences, counting and simple geometry. Speed comes from knowing the setup for each type. Write the equation before computing, and estimate to eliminate options quickly.',
+rules:['Percent change: new = old × (1 ± rate). A 20% rise then 20% fall is a net 4% loss.','Simple interest I = P × r × t. Compound: A = P(1 + r)^t.','Average = sum ÷ count, so sum = average × count.','Ratio a:b of total N: parts are N·a/(a+b) and N·b/(a+b).','Distance = rate × time. Work together: 1/A + 1/B = 1/T.','Combinations (order does not matter): nCr = n! / (r!(n−r)!).','Check sequences by looking at differences, then differences of differences.'],
+src:[['Khan Academy: pre-algebra','https://www.khanacademy.org/math/pre-algebra'],['Khan Academy: algebra 1','https://www.khanacademy.org/math/algebra']],
+qs:[
+{q:'A ₱1,500 fee rises by 20%, then falls by 20%. What is the final fee?',o:['₱1,500','₱1,440','₱1,560','₱1,200'],a:1,e:'1,500 × 1.2 = 1,800; 1,800 × 0.8 = 1,440.'},
+{q:'What is the simple interest on ₱20,000 at 5% a year for 3 years?',o:['₱1,000','₱3,000','₱3,152.50','₱6,000'],a:1,e:'I = 20,000 × 0.05 × 3 = 3,000.'},
+{q:'₱10,000 earns 10% compounded yearly. How much is in the account after 2 years?',o:['₱12,000','₱12,100','₱11,000','₱12,210'],a:1,e:'10,000 × 1.1² = 12,100.'},
+{q:'The average of five numbers is 18. Four of them are 12, 15, 20 and 22. What is the fifth?',o:['19','21','18','23'],a:1,e:'Sum = 18 × 5 = 90. 90 − (12+15+20+22) = 90 − 69 = 21.'},
+{q:'Boys and girls in a class are in the ratio 3 : 5. There are 64 students. How many are girls?',o:['24','40','35','45'],a:1,e:'64 × 5/8 = 40.'},
+{q:'A bus travels 240 km in 3 hours. At the same speed, how long will 400 km take?',o:['4 hours','5 hours','6 hours','4.5 hours'],a:1,e:'Speed = 80 km/h; 400 ÷ 80 = 5 hours.'},
+{q:'A can finish a job in 6 hours and B in 3 hours. Working together, how long do they take?',o:['1.5 hours','2 hours','4.5 hours','3 hours'],a:1,e:'1/6 + 1/3 = 1/2 of the job per hour, so 2 hours.'},
+{q:'What comes next: 2, 6, 12, 20, 30, ?',o:['40','42','36','44'],a:1,e:'Differences are 4, 6, 8, 10, so the next is 12: 30 + 12 = 42.'},
+{q:'How many 3-person panels can be chosen from 7 people?',o:['21','35','210','42'],a:1,e:'7C3 = 7!/(3!·4!) = 35.'},
+{q:'Maria is 3 times as old as her son. In 12 years she will be twice as old as he will be. How old is the son now?',o:['10','12','14','18'],a:1,e:'3s + 12 = 2(s + 12) → s = 12. Maria is 36.'},
+{q:'45 is what percent of 180?',o:['20%','25%','40%','45%'],a:1,e:'45 ÷ 180 = 0.25.'},
+{q:'A rectangle has a perimeter of 36 cm and its length is twice its width. What is its area?',o:['54 cm²','72 cm²','81 cm²','64 cm²'],a:1,e:'2(2w + w) = 36 → w = 6, l = 12, area = 72.'},
+{q:'What is the smallest number greater than 1 that leaves a remainder of 1 when divided by 2, 3 and 4?',o:['7','13','25','11'],a:1,e:'LCM of 2, 3, 4 is 12; 12 + 1 = 13.'}
+]},
+{id:'abstract',name:'Abstract reasoning',sub:'Series, codes, patterns',
+abs:'Abstract items show a sequence of letters, numbers or figures and ask what comes next, which one does not belong, or how a code works. Look for one change at a time: position, rotation, count, or a fixed step. Convert letters to their alphabet positions (A=1 … Z=26) to see the step.',
+rules:['Letters to numbers: A1 E5 J10 O15 T20 Z26.','Check for alternating patterns: two series interleaved.','Common steps: +n, ×n, increasing steps (+2, +3, +4…), squares, Fibonacci.','For figures, track one element at a time: rotation, shading, count of sides.','In codes, compare each letter of the word to its code letter to find the shift.'],
+src:[['Wikipedia: Fibonacci sequence','https://en.wikipedia.org/wiki/Fibonacci_sequence']],
+qs:[
+{q:'A, C, F, J, O, ?',o:['T','U','V','S'],a:1,e:'Steps of +2, +3, +4, +5, +6. O (15) + 6 = U (21).'},
+{q:'Z, X, V, T, ?',o:['S','R','Q','P'],a:1,e:'Each letter moves back by 2. T (20) − 2 = R (18).'},
+{q:'1, 1, 2, 3, 5, 8, ?',o:['11','13','12','15'],a:1,e:'Each term is the sum of the two before it (Fibonacci): 5 + 8 = 13.'},
+{q:'Which does not belong? 9, 16, 25, 35, 49',o:['16','25','35','49'],a:2,e:'All others are perfect squares (3², 4², 5², 7²).'},
+{q:'If LAW is coded MBX, how is UP coded?',o:['TO','VQ','WR','UQ'],a:1,e:'Each letter moves forward by one: U→V, P→Q.'},
+{q:'3, 9, 27, 81, ?',o:['162','243','108','324'],a:1,e:'Multiply by 3 each time.'},
+{q:'AZ, BY, CX, ?',o:['DV','DW','EW','DX'],a:1,e:'First letter goes forward, second goes backward: D and W.'},
+{q:'↑ → ↓ ?',o:['↑','→','←','↓'],a:2,e:'The arrow turns 90° clockwise each step.'},
+{q:'●○○ , ○●○ , ○○● , ?',o:['●○○','○●○','○○●','●●○'],a:0,e:'The black dot moves one place right and wraps around to the start.'},
+{q:'CIRCLE is to SPHERE as SQUARE is to:',o:['rectangle','cube','pyramid','triangle'],a:1,e:'The second is the 3-D form of the first.'}
+]},
+{id:'gk',name:'General knowledge',sub:'Government, history, ideas',
+abs:'General-knowledge items reward broad reading: the 1987 Constitution, Philippine and world history, current events, basic science, arts and philosophy. The Constitution is the highest-yield source for a future law student. For current events, skim one national newspaper each weekday.',
+rules:['1987 Constitution: ratified 2 February 1987. Bill of Rights is Article III.','Congress = Senate (24) + House. Senators: 6-year terms, at most two consecutive.','President: at least 40, natural-born, one 6-year term with no reelection.','Supreme Court: Chief Justice + 14 Associate Justices.','Habeas corpus may be suspended for up to 60 days for invasion or rebellion when public safety requires it.','Independence declared 12 June 1898 in Kawit, Cavite.','Separation of powers is associated with Montesquieu.'],
+src:[['Official Gazette: 1987 Constitution','https://www.officialgazette.gov.ph/constitutions/1987-constitution/']],
+qs:[
+{q:'When was the 1987 Constitution ratified?',o:['25 February 1986','2 February 1987','12 June 1987','15 October 1986'],a:1,e:'It was ratified in a plebiscite on 2 February 1987.',s:['Official Gazette: 1987 Constitution','https://www.officialgazette.gov.ph/constitutions/1987-constitution/']},
+{q:'Which article of the 1987 Constitution contains the Bill of Rights?',o:['Article II','Article III','Article VI','Article VIII'],a:1,e:'Article III is the Bill of Rights.',s:['Official Gazette: 1987 Constitution','https://www.officialgazette.gov.ph/constitutions/1987-constitution/']},
+{q:'How long is a senator\'s term, and how many consecutive terms are allowed?',o:['3 years, 3 terms','6 years, 2 terms','6 years, 1 term','4 years, 2 terms'],a:1,e:'Article VI, Section 4: six years, no more than two consecutive terms.',s:['Official Gazette: 1987 Constitution','https://www.officialgazette.gov.ph/constitutions/1987-constitution/']},
+{q:'What is the minimum age to be elected President of the Philippines?',o:['35','40','45','30'],a:1,e:'Article VII, Section 2: at least forty years old on election day.',s:['Official Gazette: 1987 Constitution','https://www.officialgazette.gov.ph/constitutions/1987-constitution/']},
+{q:'How many justices sit on the Supreme Court?',o:['9','15','12','14'],a:1,e:'Article VIII, Section 4: a Chief Justice and fourteen Associate Justices.',s:['Official Gazette: 1987 Constitution','https://www.officialgazette.gov.ph/constitutions/1987-constitution/']},
+{q:'For how long may the President suspend the privilege of the writ of habeas corpus without Congress extending it?',o:['30 days','60 days','90 days','1 year'],a:1,e:'Article VII, Section 18 limits it to sixty days, in case of invasion or rebellion when public safety requires it.',s:['Official Gazette: 1987 Constitution','https://www.officialgazette.gov.ph/constitutions/1987-constitution/']},
+{q:'Where was Philippine independence from Spain proclaimed on 12 June 1898?',o:['Malolos, Bulacan','Kawit, Cavite','Biak-na-Bato','Manila'],a:1,e:'Aguinaldo proclaimed it at his house in Kawit, Cavite.',s:['Wikipedia: Philippine Declaration of Independence','https://en.wikipedia.org/wiki/Philippine_Declaration_of_Independence']},
+{q:'Noli Me Tángere was written by:',o:['Andres Bonifacio','Jose Rizal','Marcelo H. del Pilar','Graciano Lopez Jaena'],a:1,e:'Rizal published it in Berlin in 1887.',s:['Wikipedia: Noli Me Tángere','https://en.wikipedia.org/wiki/Noli_Me_T%C3%A1ngere_(novel)']},
+{q:'Proclamation No. 1081, placing the Philippines under martial law, was issued in:',o:['1965','1972','1981','1986'],a:1,e:'It was dated 21 September 1972 and announced on 23 September 1972.',s:['Wikipedia: Proclamation No. 1081','https://en.wikipedia.org/wiki/Proclamation_No._1081']},
+{q:'The People Power Revolution on EDSA took place in:',o:['August 1983','February 1986','February 2001','September 1972'],a:1,e:'It ran from 22 to 25 February 1986.',s:['Wikipedia: People Power Revolution','https://en.wikipedia.org/wiki/People_Power_Revolution']},
+{q:'In July 2016, an arbitral tribunal ruled on the Philippines\' South China Sea case under which treaty?',o:['UN Charter','UNCLOS','Treaty of Paris','ASEAN Charter'],a:1,e:'The case was brought under the UN Convention on the Law of the Sea; the award came on 12 July 2016.',s:['Wikipedia: Philippines v. China','https://en.wikipedia.org/wiki/Philippines_v._China']},
+{q:'Which law created the Bangsamoro Autonomous Region in Muslim Mindanao?',o:['RA 9054','RA 11054','RA 6734','RA 10175'],a:1,e:'Republic Act No. 11054, the Bangsamoro Organic Law, signed in 2018.',s:['Wikipedia: Bangsamoro Organic Law','https://en.wikipedia.org/wiki/Bangsamoro_Organic_Law']},
+{q:'The idea of separating government into legislative, executive and judicial powers is most associated with:',o:['Hobbes','Montesquieu','Rousseau','Machiavelli'],a:1,e:'Montesquieu set it out in The Spirit of the Laws (1748).',s:['Stanford Encyclopedia of Philosophy: Montesquieu','https://plato.stanford.edu/entries/montesquieu/']},
+{q:'"I think, therefore I am" is from:',o:['Kant','Descartes','Plato','Locke'],a:1,e:'René Descartes, Cogito, ergo sum.'}
+]}
+];
+const P={
+A:'A constitution does more than distribute power; it also restrains it. Many who drafted modern charters understood that majorities, however well-meaning, can be tempted to silence those who disagree with them. For this reason, a bill of rights is deliberately placed beyond the reach of ordinary legislation. Critics call this undemocratic, since unelected judges may strike down laws passed by elected representatives. Defenders reply that democracy is not merely the rule of the majority but the rule of a majority that stays answerable to fixed principles — principles that protect the very freedoms of speech and assembly on which future majorities depend.',
+B:'When a city imposes a strict ceiling on apartment rents, current tenants benefit at once: their housing costs stop rising. The longer-run effects are less visible. Landlords who cannot raise rents to cover repairs may let buildings decline, and developers may choose to build offices rather than apartments. Over time the supply of rental housing can shrink, making it harder for newcomers to find a place to live. Economists therefore often describe rent control as a policy whose costs fall mainly on people who are not yet in the market.'};
+const Q={};T.forEach(t=>t.qs.forEach((q,i)=>{q.id=t.id+'-'+(i+1);q.t=t;q.w=1;Q[q.id]=q}));
+let ALL=Object.values(Q);
+const K='uplae-v1';
+let S;try{S=JSON.parse(localStorage.getItem(K))||{}}catch(e){S={}}
+S.ans=S.ans||{};S.flag=S.flag||{};S.drill=S.drill||[];S.seen=S.seen||{};
+S.week=S.week||{key:'',ids:[],mode:'new',auto:true};
+const esc=x=>String(x??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+let MAXW=1;
+function addExtra(list){
+  (Array.isArray(list)?list:[]).forEach(x=>{
+    const t=T.find(y=>y.id===x.t);
+    if(!t||!x.id||Q[x.id]||!Array.isArray(x.o)||x.o.length<2||!(x.a>=0&&x.a<x.o.length))return;
+    const s=Array.isArray(x.s)&&/^https:\/\//.test(x.s[1])?[esc(x.s[0]),esc(x.s[1])]:null;
+    const q={id:esc(x.id),t,w:+x.w||1,q:esc(x.q),o:x.o.map(esc),a:+x.a,e:esc(x.e),s,pt:x.pt?esc(x.pt):''};
+    if(!s)delete q.s;
+    t.qs.push(q);Q[q.id]=q;MAXW=Math.max(MAXW,q.w);
+  });
+  ALL=Object.values(Q);
+}
+function monday(){const x=new Date();x.setHours(0,0,0,0);x.setDate(x.getDate()-((x.getDay()+6)%7));return x.getFullYear()+'-'+String(x.getMonth()+1).padStart(2,'0')+'-'+String(x.getDate()).padStart(2,'0')}
+const WN=20;
+const missed=q=>(done(q)&&!ok(q))||S.flag[q.id];
+function pick(pool,n,skip){
+  const by={};pool.filter(q=>!skip.has(q.id)).sort(()=>Math.random()-.5).forEach(q=>(by[q.t.id]=by[q.t.id]||[]).push(q));
+  const out=[];const keys=Object.keys(by).sort(()=>Math.random()-.5);
+  while(out.length<n&&keys.some(k=>by[k].length))for(const k of keys){if(out.length>=n)break;const q=by[k].shift();if(q){out.push(q);skip.add(q.id)}}
+  return out;
+}
+function buildWeek(mode){
+  const skip=new Set(),fresh=ALL.filter(q=>!S.seen[q.id]&&!done(q)),old=ALL.filter(q=>S.seen[q.id]||done(q));
+  let set=[];
+  if(mode==='mix'){set=pick(fresh,WN/2,skip).concat(pick(ALL.filter(missed),WN/2,skip));}
+  else set=pick(fresh,WN,skip);
+  if(set.length<WN)set=set.concat(pick(fresh,WN-set.length,skip));
+  if(set.length<WN)set=set.concat(pick(old,WN-set.length,skip));
+  set.forEach(q=>{S.seen[q.id]=1;if(done(q)&&!ok(q))delete S.ans[q.id]});
+  S.week.ids=set.map(q=>q.id);S.week.key=monday();S.week.made=new Date().toLocaleDateString();save();
+}
+let newWeekKept=false;
+const DEF=S.visited?'week':'plan';S.visited=1;
+function weekCheck(){
+  const k=monday();
+  if(!S.week.ids.length){buildWeek(S.week.mode);return}
+  if(S.week.key!==k){if(S.week.auto)buildWeek(S.week.mode);else newWeekKept=true}
+}
+const save=()=>{try{localStorage.setItem(K,JSON.stringify(S))}catch(e){}};
+const $=id=>document.getElementById(id);
+const L='ABCD';
+const ok=q=>S.ans[q.id]===q.a;
+const done=q=>q.id in S.ans;
+
+function stats(){
+  const a=ALL.filter(done),c=a.filter(ok);
+  $('stats').innerHTML=[[a.length+' / '+ALL.length,'answered'],[c.length,'correct'],[a.length?Math.round(c.length/a.length*100)+'%':'–','accuracy']].map(([b,s])=>`<div class="stat"><b>${b}</b><span>${s}</span></div>`).join('');
+}
+function nav(v){
+  const sv=$('s')?$('s').value:'';
+  const miss=ALL.filter(q=>(done(q)&&!ok(q))||S.flag[q.id]).length;
+  $('nav').innerHTML=`<input id="s" type="search" placeholder="Search questions" aria-label="Search questions">`+
+  `<a href="#week" ${v==='week'?'aria-current="page"':''}>This week's set<small>${S.week.ids.filter(id=>Q[id]&&done(Q[id])).length}/${S.week.ids.length} done</small></a>`+
+  `<a href="#plan" ${v==='plan'?'aria-current="page"':''}>Start here<small>Exam facts &amp; weekly plan</small></a><hr>`+
+  T.map(t=>{const c=t.qs.filter(ok).length;return `<a href="#${t.id}" ${v===t.id?'aria-current="page"':''}>${t.name}<small>${c}/${t.qs.length} correct</small><div class="bar"><i style="width:${c/t.qs.length*100}%"></i></div></a>`}).join('')+
+  `<hr><a href="#drill" ${v==='drill'?'aria-current="page"':''}>Random drill<small>10 mixed questions</small></a>`+
+  `<a href="#missed" ${v==='missed'?'aria-current="page"':''}>Review list<small>${miss} missed or flagged</small></a>`;
+  const s=$('s');s.value=sv;s.addEventListener('input',search);
+}
+function card(q,num){
+  const a=S.ans[q.id],d=a!==undefined;
+  const pass=q.p?`<details class="pass" ${d?'':'open'}><summary>Passage ${q.p}</summary><p>${P[q.p]}</p></details>`:q.pt?`<details class="pass" ${d?'':'open'}><summary>Passage</summary><p>${q.pt}</p></details>`:'';
+  const opts=q.o.map((o,i)=>`<button class="opt ${d&&i===q.a?'ok':''} ${d&&i===a&&a!==q.a?'no':''}" data-i="${i}" ${d?'disabled':''}><b>${L[i]}</b><span>${o}</span></button>`).join('');
+  const src=q.s||q.t.src[0];
+  const fb=d?`<div class="fb"><strong class="${a===q.a?'ok':'no'}">${a===q.a?'Correct.':'Not quite. Answer: '+L[q.a]+'.'}</strong><p>${q.e}</p><p class="src">Source: <a href="${src[1]}" target="_blank" rel="noopener">${src[0]}</a></p><button class="lnk" data-retry>Try again</button></div>`:'';
+  return `<article class="q" data-id="${q.id}"><p class="n"><span>${num?num+' · ':''}${q.t.name}${q.w>1&&q.w===MAXW?' · New this week':''}</span><button class="flag ${S.flag[q.id]?'on':''}" data-flag aria-pressed="${!!S.flag[q.id]}">${S.flag[q.id]?'★ Flagged':'☆ Flag'}</button></p>${pass}<p class="stem">${q.q}</p><div class="opts">${opts}</div>${fb}</article>`;
+}
+function view(){
+  const v=(location.hash||'#'+DEF).slice(1);
+  const t=T.find(x=>x.id===v);
+  const m=$('main');
+  if(t){
+    m.innerHTML=`<h2>${t.name}</h2><p class="lead">${t.abs}</p><h3>Rules to remember</h3><ul class="rules">${t.rules.map(r=>`<li>${r}</li>`).join('')}</ul><p class="src">Read more: ${t.src.map(s=>`<a href="${s[1]}" target="_blank" rel="noopener">${s[0]}</a>`).join(' · ')}</p><h3>Practice (${t.qs.length})</h3><div class="tools"><button class="btn" id="reset">Clear my answers here</button></div>${t.qs.map((q,i)=>card(q,i+1)).join('')}`;
+    $('reset').onclick=()=>{t.qs.forEach(q=>delete S.ans[q.id]);save();refresh()};
+  }else if(v==='drill'){
+    if(!S.drill.length)newDrill('all',false);
+    m.innerHTML=`<h2>Random drill</h2><p class="lead">Ten questions from across the exam. Time yourself: aim for under a minute each.</p><div class="tools"><button class="btn p" id="d1">New drill: all topics</button><button class="btn" id="d2">New drill: my mistakes</button></div>${S.drill.filter(id=>Q[id]).map((id,i)=>card(Q[id],i+1)).join('')}`;
+    $('d1').onclick=()=>newDrill('all',true);$('d2').onclick=()=>newDrill('miss',true);
+  }else if(v==='week'){
+    const ids=S.week.ids.filter(id=>Q[id]),dn=ids.filter(id=>done(Q[id])).length;
+    const fresh=ALL.filter(q=>!S.seen[q.id]&&!done(q)).length;
+    const sel=(c,txt,id)=>`<button class="btn ${c?'p':''}" id="${id}" aria-pressed="${c}">${txt}</button>`;
+    m.innerHTML=`<h2>This week's set</h2><p class="lead">${ids.length} questions mixed across all topics, made ${esc(S.week.made||'')}. ${dn} of ${ids.length} done.</p>
+    ${newWeekKept?`<div class="fb"><strong>It's a new week.</strong><p>Your set hasn't changed, because you chose to keep it. Finish it, or make a new set below.</p></div>`:''}
+    <h3>When a new week starts (Monday)</h3><div class="tools">${sel(S.week.auto,'Give me a new set automatically','wa')}${sel(!S.week.auto,'Keep my set until I change it','wk')}</div>
+    <h3>What a new set contains</h3><div class="tools">${sel(S.week.mode==='new','Only questions I haven\'t seen','mn')}${sel(S.week.mode==='mix','Mix: half new, half my mistakes','mm')}</div>
+    <div class="tools"><button class="btn p" id="wb">Make a new set now</button></div>
+    <p class="note">${fresh} questions in the bank you haven't seen yet, out of ${ALL.length}. New questions are added every Sunday evening.</p>
+    ${ids.map((id,i)=>card(Q[id],i+1)).join('')}`;
+    $('wa').onclick=()=>{S.week.auto=true;save();refresh()};
+    $('wk').onclick=()=>{S.week.auto=false;save();refresh()};
+    $('mn').onclick=()=>{S.week.mode='new';save();refresh()};
+    $('mm').onclick=()=>{S.week.mode='mix';save();refresh()};
+    $('wb').onclick=()=>{buildWeek(S.week.mode);newWeekKept=false;view();scrollTo(0,0)};
+  }else if(v==='missed'){
+    const l=ALL.filter(q=>(done(q)&&!ok(q))||S.flag[q.id]);
+    m.innerHTML=`<h2>Review list</h2><p class="lead">Questions you got wrong or flagged. Press "Try again" on each until it sticks; flagged items stay until you unflag them.</p>${l.length?l.map((q,i)=>card(q,i+1)).join(''):'<p>Nothing here yet. Answer some questions first.</p>'}`;
+  }else{
+    m.innerHTML=plan();
+  }
+  nav(v);stats();
+}
+function plan(){
+  const days=[['Monday','Grammar & usage + 10 new vocabulary words (30 min)'],['Tuesday','Reading comprehension: 2 passages, timed (30 min)'],['Wednesday','Critical thinking + verbal reasoning (30 min)'],['Thursday','Quantitative + abstract reasoning (30–40 min)'],['Friday','General knowledge: one Constitution article + the week\'s news (30 min)'],['Saturday','Random drills x3, then clear your review list (90 min)'],['Sunday','Rest. Optional: reread every "Rules to remember" box (20 min)']];
+  return `<h2>Start here</h2><p class="lead">The LAE has no law subjects. It measures skills: communication, reading and vocabulary, critical thinking, and verbal and quantitative reasoning. Review centers often add abstract reasoning and general knowledge, so both are here too.</p>
+  <div class="facts"><div class="fact"><b>Skills, not law</b><span>Communication, reading &amp; vocabulary, critical thinking, verbal &amp; quantitative reasoning</span></div><div class="fact"><b>Objective test</b><span>Multiple choice, taken online on a laptop or desktop; phones and tablets are not allowed</span></div><div class="fact"><b>LAE + GWA</b><span>Admission weighs your LAE result together with your college grades</span></div><div class="fact"><b>Last cycle</b><span>LAE 2026: exam 1 March 2026, applications closed 31 January 2026</span></div></div>
+  <p class="note">The 2027 dates were not yet posted when this page was made. Last cycle's deadline fell in late January, so check the official site now: <a href="https://law.upd.edu.ph/jd-program/law-aptitude-examination-lae/" target="_blank" rel="noopener">UP Law LAE FAQs</a> · <a href="http://lae.law.upd.edu.ph/" target="_blank" rel="noopener">LAE registration</a>.</p>
+  <h3>A week for someone working Monday to Friday</h3><div class="plan">${days.map(([d,x])=>`<div class="day"><b>${d}</b><span>${x}</span></div>`).join('')}</div>
+  <h3>How to use this page</h3><ul class="rules"><li>Open a topic, read the summary and rules (3 minutes), then answer the practice set.</li><li>Every answer shows why it is right, with a source to read further.</li><li>Flag anything you guessed. Wrong and flagged items collect in the Review list.</li><li>Your answers save in this browser, so you can stop and continue later.</li></ul>
+  <p class="note">The practice questions are original, written in the style of the LAE. UP Law does not publish past exam papers.</p>`;
+}
+function newDrill(mode,render){
+  let pool=mode==='miss'?ALL.filter(q=>(done(q)&&!ok(q))||S.flag[q.id]):ALL;
+  if(!pool.length)pool=ALL;
+  pool=pool.slice().sort(()=>Math.random()-.5).slice(0,10);
+  pool.forEach(q=>{if(mode==='all')delete S.ans[q.id]});
+  S.drill=pool.map(q=>q.id);save();if(render)refresh();
+}
+function search(){
+  const s=$('s').value.trim().toLowerCase();
+  if(s.length<2){view();$('s').focus();return}
+  const r=ALL.filter(q=>(q.q+' '+q.o.join(' ')+' '+q.e+' '+q.t.name).toLowerCase().includes(s));
+  $('main').innerHTML=`<h2>Search: “${s.replace(/[&<>"']/g,'')}”</h2><p class="lead">${r.length} question${r.length===1?'':'s'} found.</p>${r.map((q,i)=>card(q,i+1)).join('')}`;
+}
+function refresh(){const y=scrollY;view();scrollTo(0,y)}
+$('main').addEventListener('click',e=>{
+  const art=e.target.closest('.q');if(!art)return;
+  const q=Q[art.dataset.id];
+  const o=e.target.closest('.opt');
+  if(o&&!o.disabled){S.ans[q.id]=+o.dataset.i}
+  else if(e.target.closest('[data-retry]')){delete S.ans[q.id]}
+  else if(e.target.closest('[data-flag]')){S.flag[q.id]?delete S.flag[q.id]:S.flag[q.id]=1}
+  else return;
+  save();
+  const n=art.querySelector('.n span').textContent.split(' · ');
+  art.outerHTML=card(q,n.length>1?n[0]:'');
+  const v=(location.hash||'#'+DEF).slice(1);const sv=$('s').value;nav(v);$('s').value=sv;stats();
+});
+addEventListener('hashchange',()=>{$('s').value='';view();scrollTo(0,0)});
+addEventListener('claude:export',e=>e.detail.setRows('#main',ALL.map(q=>({Topic:q.t.name,Question:(q.p?'[Passage '+q.p+'] ':'')+q.q,Options:q.o.map((o,i)=>L[i]+'. '+o).join(' | '),Answer:L[q.a]+'. '+q.o[q.a],Explanation:q.e,'Your answer':done(q)?L[S.ans[q.id]]:''}))));
+view();
+fetch('extra.json',{cache:'no-store'}).then(r=>r.ok?r.json():[]).catch(()=>[]).then(x=>{addExtra(x);weekCheck();refresh()});
+}
+</script>
+</body>
+</html>
